@@ -1,9 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
-project(OpenC6_Tools C CXX)
+project(OpenC6_Tools C)
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
@@ -15,10 +14,10 @@ else()
 endif()
 
 # ==============================================================================
-# 1. HOST UTILITIES (openc6_loader)
+# 1. HOST UTILITIES (openc6_loader in pure C)
 # ==============================================================================
 
-add_executable(openc6_loader openc6_loader.cpp)
+add_executable(openc6_loader openc6_loader.c)
 
 # ==============================================================================
 # 2. TARGET PAYLOADS (RISC-V Bare-metal)
